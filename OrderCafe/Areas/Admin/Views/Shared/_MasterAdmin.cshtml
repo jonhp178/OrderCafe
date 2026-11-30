@@ -30,11 +30,20 @@
             <span class="admin-user">
                 Xin chào, @(Session["FullName"] ?? "Quản trị viên")
             </span>
+            @using (Html.BeginForm("Logout", "Account", new { area = "" }, FormMethod.Post, new { style = "display:inline" }))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="store-link">
+                    Đăng Xuất
+                </button>
+            }
 
             <a class="store-link" href="@Url.Action("GiaoDien", "Home", new { area = "" })">
                 Xem trang cửa hàng
             </a>
         </div>
+
+        
     </header>
 
     <div class="admin-shell">
